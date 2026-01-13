@@ -1,0 +1,86 @@
+h2 {
+    font-family: 'Lucida Console', monospace;
+    text-align: center;
+    margin: 40px 0 20px 0;
+    padding: 15px;
+    background-color: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 10px rgba(0, 255, 13, 0.15);
+}
+
+.circle {
+    height: 8px;
+    width: 8px;
+    border: 1px solid red;
+    background-color: rgba(255, 0, 0, 0.2);
+    border-radius: 50%;
+    margin-left: 0;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.skill:hover .circle {
+    background-color: rgba(255, 0, 0, 0.8);
+    box-shadow: 0 0 6px rgba(255, 0, 0, 0.6);
+}
+
+.skills-title {
+    flex: 1;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    font-family: 'Lucida Console', monospace;
+    white-space: nowrap;
+    font-size: 0.9rem;
+}
+
+.skill {
+    display: flex;
+    min-height: 30px;
+    height: auto;
+    min-width: fit-content;
+    width: auto;
+    padding: 6px 14px;
+    border: 1px solid rgb(74, 254, 3);
+    border-radius: 20px;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.skill:hover {
+    background-color: rgba(74, 254, 3, 0.15);
+    border-color: rgb(0, 255, 13);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 255, 13, 0.3);
+}
+
+.spacer-skills {
+    display: flex;
+    align-items: center;
+    width: auto;
+}
+
+.all-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin: 20px 0;
+    padding: 0 20px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.skills-section {
+    margin-bottom: 40px;
+}
+
+.skills-category {
+    font-family: 'Lucida Console', monospace;
+    text-align: center;
+    margin: 20px 0 15px 0;
+    font-size: 1.2rem;
+    color: rgb(0, 255, 13);
+}

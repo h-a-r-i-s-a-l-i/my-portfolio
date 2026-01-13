@@ -1,40 +1,98 @@
 .intro {
     display: flex;
-    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+    max-width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
 }
 
 .intro-text {
-    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+    width: 100%;
+    max-width: 800px;
+    order: 2;
 }
 
 .picture {
-    height: 100%;
-    width: 40%;
-    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    max-width: 300px;
+    order: 1;
+    overflow: visible;
 }
 
 .HarisPic {
-    position: relative;
-    left: -23%;
-    width: 300px;
-    min-width: 250px;
+    width: 100%;
+    max-width: 300px;
     height: auto;
-    bottom: 25%;
-}
-
-@media (min-width: 375px) {
-    .HarisPic {
-        left: -132%;
-    }
-}
-
-@media (min-width: 1000px) {
-    .HarisPic {
-        left: -23%;
-    }
+    border-radius: 12px;
+    object-fit: contain;
 }
 
 .me {
     font-family: 'Lucida Console', monospace;
-    font-size: clamp(10px, 1.2rem, 30px);
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    margin: 8px 0;
+    line-height: 1.6;
+    color: rgb(0, 255, 13);
+}
+
+@media (min-width: 768px) {
+    .intro {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 40px;
+    }
+
+    .intro-text {
+        order: 1;
+        text-align: left;
+        flex: 1;
+        max-width: 500px;
+        align-items: flex-start;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .picture {
+        order: 2;
+        flex: 0 0 auto;
+        max-width: 350px;
+        align-items: flex-start;
+        display: flex;
+        margin-top: -84px;
+    }
+
+    .HarisPic {
+        max-width: 350px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .intro {
+        gap: 60px;
+    }
+
+    .intro-text {
+        max-width: 600px;
+    }
+
+    .picture {
+        max-width: 400px;
+    }
+
+    .HarisPic {
+        max-width: 400px;
+    }
 }

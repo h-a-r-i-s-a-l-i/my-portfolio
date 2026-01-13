@@ -1,32 +1,54 @@
 .Total-dashboard {
     display: flex;
     width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 .title {
     font-family: 'Lucida Console', monospace;
+    padding: 15px;
+    background-color: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 10px rgba(21, 168, 5, 0.15);
+    margin: 20px auto;
+    max-width: fit-content;
 }
 
 .proj-select {
     display: flex;
-    position: relative;
-    justify-self: space-between;
-    align-items: center;
-    height: auto;
-    width: auto;
-    margin-left: 5%;
+    padding: 12px 16px;
     border: 1px solid rgb(26, 255, 0);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: transparent;
+    margin-left: 5%;
+    align-items: center;
+    width: auto;
+    position: relative;
+}
+
+.project-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .proj-2 {
     display: flex;
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+    transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.5s ease-in-out;
 }
 
 .proj-2.expand {
     max-height: 1000px;
+    opacity: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
 }
 
 @media (max-width: 900px) {
@@ -38,10 +60,12 @@
     .p2-info {
         width: 90%;
         margin-left: 5%;
+        margin-bottom: 5%;
     }
 
     .components {
         width: 95%;
+        margin-left: 20px;
     }
 
     .components h3 {
@@ -56,44 +80,107 @@
 @media (min-width: 900px) {
     .p2-info {
         width: 39%;
-        margin-left: 3%;
+        margin-left: 0;
     }
+
+    .components {
+        width: auto;
+        margin: 0;
+    }
+
+    .spryinatorimg {
+        width: auto;
+        margin: 0;
+    }
+}
+
+.spryinatorimg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .spryinatorimg img {
     border-radius: 12px;
-    margin: 5px 20px 5px 10px;
     width: 275px;
     height: auto;
 }
 
-
-
-.proj-select.current {
-    background-color: rgb(6, 45, 2);
+.proj-select {
+    border-radius: 20px;
 }
 
 .proj-select:hover {
-    background-color: rgb(9, 76, 2);
+    background-color: rgba(26, 255, 0, 0.1);
+    transform: translateX(-5px);
+}
+
+.proj-select.current {
+    background-color: rgb(6, 45, 2);
+    border-color: rgb(0, 255, 13);
+    box-shadow: 0 0 10px rgba(0, 255, 13, 0.3);
 }
 
 .proj-info {
     margin-left: 4px;
-    border: 1px solid white;
+    border: 2px solid rgb(21, 168, 5);
     border-radius: 10px;
+    min-height: 450px;
     height: auto;
     width: 100%;
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+    padding-bottom: 20px;
+    background-color: rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0 15px rgba(21, 168, 5, 0.2);
+}
+
+.project-title {
+    font-family: 'Lucida Console', monospace;
+    text-align: center;
+    color: rgb(0, 255, 13);
+    margin: 0 0 20px 0;
+    font-size: 1.5rem;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0, 255, 13, 0.3);
+}
+
+.selected-info {
+    position: relative;
+    width: 100%;
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.proj-2.expand {
+    animation: fadeIn 0.4s ease-in-out;
 }
 
 .spacer {
     display: flex;
     width: 50px;
+    margin-right: 10px;
 }
 
 .proj-title {
     flex: 1;
     text-align: center;
-    margin: 3px;
+    margin: 5px;
     font-family: 'Lucida Console', monospace;
 }
 
@@ -104,15 +191,59 @@
 
 .components {
     font-family: 'Lucida Console', monospace;
+    text-align: center;
+}
+
+.components ul {
+    list-style-position: inside;
+    padding-left: 0;
+    text-align: justify;
+}
+
+.components ul li {
+    text-align: justify;
 }
 
 
 
 .p2-info {
     font-family: 'Lucida Console', monospace;
+    text-align: center;
+}
+
+.p2-info h3 {
+    text-align: center;
+}
+
+.p2-info div {
+    text-align: justify;
+}
+
+.p2-info div p {
+    text-align: justify;
 }
 
 
+
+@media (max-width: 900px) {
+    .Total-dashboard {
+        flex-direction: column;
+    }
+
+    .project-buttons {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-left: 0;
+        margin-bottom: 10px;
+    }
+
+    .proj-select {
+        flex: 1;
+        min-width: 150px;
+        margin-left: 0;
+    }
+}
 
 .circle-1 {
     position: relative;

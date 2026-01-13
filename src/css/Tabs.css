@@ -1,11 +1,11 @@
 .tabs-container {
   font-family: sans-serif;
   font-size: 11px;
-  width: 13%;
   height: 200px;
   margin: 10px;
   border: 3px hidden;
   z-index: 3;
+  box-sizing: border-box;
 }
 
 .tabs {
@@ -43,7 +43,7 @@
 
 .tab-content {
   position: relative;
-  border: 1px solid rgb(19, 46, 0);
+  border: none;
   padding: 20px;
   height: 100%;
   background: black;
@@ -54,12 +54,15 @@
 
 .tabs-container.maximized {
   width: 70%;
+  max-width: 90vw;
   transition: all 0.5s;
 }
 
 .tabs-container.minimized {
   position: relative;
   width: 22%;
+  min-width: 200px;
+  max-width: 300px;
   transition: all 0.5s;
 }
 
