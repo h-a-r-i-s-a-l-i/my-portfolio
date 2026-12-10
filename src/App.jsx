@@ -1,7 +1,6 @@
 import React from 'react';
 import './App.css';
 import HeroStatement from './HeroStatement.jsx';
-import Project from './Project.jsx';
 import Title from './Title.jsx';
 import DashBoard from './dashboard.jsx';
 import Introduction from './Introduction.jsx';
@@ -28,11 +27,11 @@ function App() {
   const contactRef = useRef();
 
   return (
-    <body>
+    <main className="site">
       <Navbar refs={{ home: heroRef, project: dashboardRef, experiences: experiencesRef, skills: skillsRef, resume: resumeRef, contact: contactRef }} />
-      <div ref={titleRef}>
+      <div ref={heroRef}>
         <Title title="Welcome Agent" />
-        <div ref={heroRef}>
+        <div >
           <HeroStatement />
         </div>
       </div>
@@ -42,11 +41,11 @@ function App() {
           <MyPicture />
         </div>
       </div>
-      <div className="filing" ref={dashboardRef}>
-        <DashBoard />
-      </div>
       <div className="filing" ref={experiencesRef}>
         <Experiences />
+      </div>
+      <div className="filing" ref={dashboardRef}>
+        <DashBoard />
       </div>
       <div ref={skillsRef}>
         <Skills />
@@ -60,7 +59,7 @@ function App() {
       <div>
         <Footer />
       </div>
-    </body>
+    </main>
   );
 }
 

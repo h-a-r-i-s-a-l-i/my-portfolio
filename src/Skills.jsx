@@ -11,41 +11,44 @@ function Skill({ title }) {
     )
 }
 
+const skillGroups = [
+    {
+        category: "Languages",
+        skills: ["C", "C++", "C#", "Python", "Java", "Elixir", "Assembly", "Bash", "SQL", "HTML/CSS", "LaTeX"]
+    },
+    {
+        category: "Embedded Systems",
+        skills: ["STM32 / ARM Cortex-M", "ESP32", "Arduino / ATmega", "Raspberry Pi", "RTOS", "PX4", "ROS 2", "Quanser"]
+    },
+    {
+        category: "Communication Protocols",
+        skills: ["UART", "I2C", "SPI", "ModBus"]
+    },
+    {
+        category: "Hardware & Electrical",
+        skills: ["Altium", "OrCAD", "Multisim", "BMS Design", "Power Electronics", "Oscilloscopes", "Soldering", "Sensors", "Ansys Granta"]
+    },
+    {
+        category: "Tools & Software",
+        skills: ["Git", "Linux", "Docker", "MATLAB", "Simulink", "SolidWorks", "Autodesk Inventor", "LabVIEW", "PyTorch", "OpenCV", "Streamlit"]
+    }
+];
+
 function Skills() {
-    const technicalSkills = [
-        "AI", "Altium", "Ansys Granta", "Arduino", "Assembly", "Autodesk Inventor", 
-        "ARM", "Bash", "C", "C++", "C#", "CSS", "Deep Learning", "Docker",
-        "Dynamic Modelling", "Elixir", "Flex Pde", "Git", "HTML", "HVAC", 
-        "Java", "LaTeX", "Linux", "Machine Learning", "Maple", "MATLAB",
-        "Microsoft Office", "Microsoft Visual Studio", "ModBus", "Multisim", 
-        "Oscilliscopes", "Object-Oriented Programming", "Orcad", "Pheonix LiveView",
-        "PrusaSlicer", "Python", "PyTorch", "Quanser", "Raspberry PI", "ROS", 
-        "RTOS", "Sensors", "SIMULINK", "SOLIDWORKS", "SQL", "Streamlit.py", "Unity"
-    ];
-
-    const specializations = [
-        "Cybernetics", "Embedded Systems Design", 
-        "Data Structures and Algorithms", "Hardware Integration"
-    ];
-
     return (
         <>
-            <h2>Skills</h2>
-            <div className="skills-section">
-                <h3 className="skills-category">Technical Skills</h3>
-                <div className="all-skills">
-                    {technicalSkills.map((skill, index) => (
-                        <Skill key={index} title={skill} />
-                    ))}
-                </div>
-            </div>
-            <div className="skills-section">
-                <h3 className="skills-category">Specializations</h3>
-                <div className="all-skills">
-                    {specializations.map((skill, index) => (
-                        <Skill key={index} title={skill} />
-                    ))}
-                </div>
+            <h2 className="section-title">Skills</h2>
+            <div className="skills-container">
+                {skillGroups.map((group) => (
+                    <div className="skills-section" key={group.category}>
+                        <h3 className="skills-category">{group.category}</h3>
+                        <div className="all-skills">
+                            {group.skills.map((skill) => (
+                                <Skill key={skill} title={skill} />
+                            ))}
+                        </div>
+                    </div>
+                ))}
             </div>
         </>
     )

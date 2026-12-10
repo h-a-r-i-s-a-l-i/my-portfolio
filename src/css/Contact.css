@@ -1,23 +1,22 @@
-h2 {
-    text-decoration: underline;
-    text-underline-offset: 9px;
-}
-
 .social-icons {
     display: flex;
-    gap: 7%;
+    gap: 48px;
     justify-content: center;
-    margin-top: 20px;
+    flex-wrap: wrap;
+    margin: 10px 0 20px;
 }
 
 .social-icons a {
+    display: flex;
     text-decoration: none;
-    color: rgb(0, 255, 13);
-    font-size: 3rem;
-    box-shadow: 0 4px 8px rgba(0, 255, 13, 0.3);
-    transition: transform 0.3s ease;
+    color: var(--green);
+    font-size: 2.4rem;
+    transition: transform 0.2s ease, filter 0.2s ease;
 }
 
-.social-icons a:hover {
-    transform: scale(1.1);
+.social-icons a:hover,
+.social-icons a:focus-visible {
+    outline: none;
+    transform: translateY(-3px);
+    filter: drop-shadow(0 0 8px rgba(0, 255, 13, 0.6));
 }

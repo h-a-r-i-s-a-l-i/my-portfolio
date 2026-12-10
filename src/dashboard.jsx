@@ -2,124 +2,196 @@ import './css/DashBoard.css';
 import { useState, useEffect, useRef } from 'react';
 import sprayinatorImg from './assets/Sprayinator.jpg';
 import avoider3000Img from './assets/Avoider3000.jpg';
+import supplierImg from './assets/Supplier.jpeg';
+import nutriScanImg from './assets/NutriScan.jpg';
+import linearRegulatorImg from './assets/LinearRegulator.jpg';
+import soapTrayImg from './assets/SoapTray.jpg';
+import masuImg from './assets/MASU.webp';
+import oogaBoogaImg from './assets/OogaBooga.jpg';
 
-function ProjHero({ title = "Hello World", date = "01/01/2025", onClick, selected }) {
+// All projects in order for circular rotation. Leave `image` out to show a text placeholder.
+const projects = [
+    {
+        name: "The Supplier",
+        image: supplierImg,
+        components: [
+            "ESP32",
+            "4x High-Torque DC Motors",
+            "L298N Motor Driver",
+            "WASD Keyboard Control"
+        ],
+        details: [
+            "RC bot built to deliver batteries to a designated zone across uneven terrain.",
+            "Driven from a keyboard with WASD controls, The Supplier uses four high-torque DC motors for precise movement and balance, powered through an L298N motor driver and controlled by an ESP32. You need it? The Supplier will supply it."
+        ]
+    },
+    {
+        name: "RC Debris Collecting Bot",
+        components: [
+            "ESP32",
+            "Raspberry Pi",
+            "Ultrasonic Sensors",
+            "Linear Actuators",
+            "Servos",
+            "Electromagnets",
+            "CAD-Designed Chassis"
+        ],
+        details: [
+            "Remote-controlled robot that locates and retrieves metallic debris.",
+            "The bot finds metallic debris using ultrasonic sensing and picks it up with linear actuators, servos, and electromagnets. Control is split between an ESP32, which handles real-time control and the wireless link, and a Raspberry Pi, which handles sensor processing and motor coordination. The firmware is written in C++, and the chassis and actuator mounts were designed in CAD."
+        ]
+    },
+    {
+        name: "The Avoider 3000",
+        image: avoider3000Img,
+        components: [
+            "Arduino MEGA2560 Board",
+            "Hand-Crafted Chassis",
+            "Ultrasonic Sensor",
+            "DC Motor",
+            "Micro-Servo",
+            "Transistors",
+            "Jumper Wires",
+            "9V Battery"
+        ],
+        details: [
+            "Self-defending robot designed to avoid projectiles and navigate dangerous obstacles. Winner of first place at the McMaster Engineering Competition.",
+            "The Avoider 3000 was designed to avoid any obstacles or projectiles thrown towards it. Its sleek design uses one ultrasonic sensor as its 'eyes', attached to a micro-servo as its 'neck', with an Arduino MEGA2560 as its 'brain'. It can go anywhere without colliding with anything!"
+        ]
+    },
+    {
+        name: "Operation: Sprayinator",
+        image: sprayinatorImg,
+        components: [
+            "STM32-F429ZI Board",
+            "3D-Printed Chassis",
+            "Sound Sensor",
+            "DC Motor",
+            "100Ω Resistor"
+        ],
+        details: [
+            "The Spray-i-Nator is an ingenious system to spray water using sound. Applications include perfume diffusion, hand sanitization or a clever prank for friends. It utilizes a 3D printed Chassis, holding a high-torque DC motor, a pressable spray-bottle, and a motor driver connected to a sound detector circuit utilizing a STM32F board for implementing the control algorithm."
+        ]
+    },
+    {
+        name: "NutriScan AI",
+        image: nutriScanImg,
+        components: [
+            "Google Vision (Backend)",
+            "Gemini API (Backend)",
+            "Streamlit (Frontend)"
+        ],
+        details: [
+            "App that tells you whether a food product fits your dietary needs or fitness goals.",
+            "Take a picture of a nutrition label and NutriScan AI scans it, then lets you ask follow-up questions. It checks whether the product is healthy, halal, kosher, or diet-friendly."
+        ]
+    },
+    {
+        name: "5V to 3.3V Linear Regulator",
+        image: linearRegulatorImg,
+        components: [
+            "Linear Regulator",
+            "Resistors",
+            "Capacitors",
+            "Custom PCB"
+        ],
+        details: [
+            "Compact PCB that steps 5V down to 3.3V, a building block for countless projects.",
+            "Built around a linear regulator with supporting resistors and capacitors. 5V to 3.3V has never been easier."
+        ]
+    },
+    {
+        name: "The Ooga Booga Bot",
+        image: oogaBoogaImg,
+        components: [
+            "Torsion Spring",
+            "DC Motor"
+        ],
+        details: [
+            "Tiny but mighty combat robot that flips objects about four times its size.",
+            "A DC motor winds a torsion spring that launches anything coming toward it. When it detects an opponent bot, the flipper fires and sends whatever is in front of it flying."
+        ]
+    },
+    {
+        name: "M.A.S.U",
+        image: masuImg,
+        components: [
+            "Modular Design",
+            "Universal Wheelchair Mount"
+        ],
+        details: [
+            "Modular Accessible Storage Unit: storage that attaches to any wheelchair and stows away when not needed.",
+            "Built to improve daily life for differently abled people, M.A.S.U keeps personal items organized and secure, is easy to stow, and mounts on any wheelchair."
+        ]
+    },
+    {
+        name: "The SoapTray",
+        image: soapTrayImg,
+        components: [
+            "3D Modelling",
+            "3D Printing"
+        ],
+        details: [
+            "3D-modelled and 3D-printed soap tray that is both useful and a piece of art.",
+            "3D printing shows that engineering has endless possibilities, so I designed and printed a soap tray for my own use."
+        ],
+        link: { label: "Watch how I did it!", url: "https://www.youtube.com/watch?v=U9XLyqbqmQ4" }
+    }
+];
+
+function ProjHero({ title = "Hello World", onClick, selected }) {
     return (
-        <div className={`proj-select ${selected ? "current" : ""}`} onClick={onClick}>
+        <button type="button" className={`proj-select ${selected ? "current" : ""}`} onClick={onClick} aria-pressed={selected}>
             <div className='spacer'>
                 <div className={`circle-1 ${selected ? "glow" : ""}`} />
                 <div className="circle-2" />
                 <div className="circle-3" />
             </div>
             <p className="proj-title">{title}</p>
-        </div>
+        </button>
     );
 }
 
-function Sprayinator({ selected }) {
+function ProjectDetails({ project }) {
     return (
-        <div className={`proj-2 ${selected ? "expand" : ""}`}>
+        <div className="proj-2 expand">
             <div className="spryinatorimg">
-                <img src={sprayinatorImg} alt="Image of Sprayinator" />
+                {project.image ? (
+                    <img src={project.image} alt={project.name} />
+                ) : (
+                    <div className="proj-placeholder">{project.name}</div>
+                )}
             </div>
             <div className="components">
-                <h3><u>Components</u></h3>
+                <h4>Components</h4>
                 <ul>
-                    <li>STM32-F429ZI Board</li>
-                    <li>3D-Printed Chassis</li>
-                    <li>Sound Sensor</li>
-                    <li>DC Motor</li>
-                    <li>100Ω Resistor</li>
+                    {project.components.map((component) => (
+                        <li key={component}>{component}</li>
+                    ))}
                 </ul>
             </div>
             <div className="p2-info">
-                <h3><u>Details</u></h3>
-                <div>The Spray-i-Nator is an ingenious system to spray water using sound. Applications include perfume diffusion, hand sanitization or a clever prank for friends. It utilizes a 3D printed Chassis, holding a high-torque DC motor, a pressable spray-bottle, and a motor driver connected to a sound detector circuit utilizing a STM32F board for implementing the control algorithm. </div>
+                <h4>Details</h4>
+                <div>
+                    {project.details.map((paragraph, index) => (
+                        <p key={index}>{paragraph}</p>
+                    ))}
+                    {project.link && (
+                        <p>
+                            <a className="proj-link" href={project.link.url} target="_blank" rel="noopener noreferrer">
+                                {project.link.label}
+                            </a>
+                        </p>
+                    )}
+                </div>
             </div>
         </div>
     );
-}
-
-function Avoider3000({ selected }) {
-    return (
-        <div className={`proj-2 ${selected ? "expand" : ""}`}>
-            <div className="spryinatorimg">
-                <img src={avoider3000Img} alt="Image of Avoider 3000" />
-            </div>
-            <div className="components">
-                <h3><u>Components</u></h3>
-                <ul>
-                    <li>Arduino MEGA2560 Board</li>
-                    <li>Hand-Crafted Chassis</li>
-                    <li>Ultrasonic Sensor</li>
-                    <li>DC Motor</li>
-                    <li>Micro-Servo</li>
-                    <li>Transistors</li>
-                    <li>Jumper Wires</li>
-                    <li>9V Battery</li>
-                </ul>
-            </div>
-            <div className="p2-info">
-                <h3><u>Details</u></h3>
-                <div>
-                    <p>Self-defending robot designed to avoid projectiles and navigate dangerous obstacles.</p>
-                    <p>The Avoider 3000 was designed to avoid any obstacles or projectiles thrown towards it. Its sleek design uses one ultrasonic sensor, as its 'eyes' attached to a micro-servo as its 'neck'. It uses an Aruduino MEGA2650 as its 'brain'.It can go anywhere without colliding with anything!</p>
-                </div>
-            </div>
-        </div>
-    )
-}
-
-function NutriScanAI({ selected }) {
-    return (
-        <div className={`proj-2 ${selected ? "expand" : ""}`}>
-            <div className="spryinatorimg">
-                <div style={{
-                    width: '275px',
-                    height: '200px',
-                    margin: '0',
-                    borderRadius: '12px',
-                    backgroundColor: 'rgba(0, 255, 13, 0.1)',
-                    border: '2px solid rgb(0, 255, 13)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontFamily: "'Lucida Console', monospace",
-                    color: 'rgb(0, 255, 13)',
-                    fontSize: '1.2rem'
-                }}>
-                    NutriScan AI
-                </div>
-            </div>
-            <div className="components">
-                <h3><u>Components</u></h3>
-                <ul>
-                    <li>Python 3.9+</li>
-                    <li>TensorFlow/Keras</li>
-                    <li>OpenCV</li>
-                    <li>Flask/FastAPI</li>
-                    <li>Mobile Camera</li>
-                    <li>Nutrition Database API</li>
-                    <li>Machine Learning Model</li>
-                </ul>
-            </div>
-            <div className="p2-info">
-                <h3><u>Details</u></h3>
-                <div>
-                    <p>AI-powered mobile application that scans food items and provides instant nutritional information.</p>
-                    <p>NutriScan AI uses advanced computer vision and machine learning to identify food items from images. The app analyzes the food, estimates portion sizes, and provides detailed nutritional breakdowns including calories, macronutrients, vitamins, and minerals. Built with a custom-trained CNN model for food recognition and integrated with nutrition databases for accurate information.</p>
-                </div>
-            </div>
-        </div>
-    )
 }
 
 function DashBoard() {
-    // List of all projects in order for circular rotation
-    const projects = ["Operation Sprayinator", "The Avoider 3000", "NutriScan AI"];
-    const [selected, setSelected] = useState(projects[0]);
+    const [selected, setSelected] = useState(projects[0].name);
     const [isAutoRotating, setIsAutoRotating] = useState(true);
-    const [currentIndex, setCurrentIndex] = useState(0);
     const timeoutRef = useRef(null);
     const intervalRef = useRef(null);
 
@@ -128,18 +200,12 @@ function DashBoard() {
         // Stop auto-rotation immediately
         setIsAutoRotating(false);
         setSelected(projectName);
-        
-        // Find the index of the selected project
-        const index = projects.indexOf(projectName);
-        if (index !== -1) {
-            setCurrentIndex(index);
-        }
-        
+
         // Clear any existing timeout
         if (timeoutRef.current) {
             clearTimeout(timeoutRef.current);
         }
-        
+
         // Resume auto-rotation after 5 seconds of no interaction
         timeoutRef.current = setTimeout(() => {
             setIsAutoRotating(true);
@@ -148,30 +214,20 @@ function DashBoard() {
 
     // Auto-rotation effect
     useEffect(() => {
-        // Clear any existing interval
-        if (intervalRef.current) {
-            clearInterval(intervalRef.current);
-        }
-
         if (!isAutoRotating) {
             return;
         }
 
-        // Start auto-rotation
+        // Rotate every 5 seconds
         intervalRef.current = setInterval(() => {
-            setCurrentIndex((prevIndex) => {
-                const nextIndex = (prevIndex + 1) % projects.length;
-                setSelected(projects[nextIndex]);
-                return nextIndex;
+            setSelected((prevName) => {
+                const index = projects.findIndex(project => project.name === prevName);
+                return projects[(index + 1) % projects.length].name;
             });
-        }, 5000); // Rotate every 5 seconds
+        }, 5000);
 
-        return () => {
-            if (intervalRef.current) {
-                clearInterval(intervalRef.current);
-            }
-        };
-    }, [isAutoRotating, projects]);
+        return () => clearInterval(intervalRef.current);
+    }, [isAutoRotating]);
 
     // Cleanup on unmount
     useEffect(() => {
@@ -179,45 +235,29 @@ function DashBoard() {
             if (timeoutRef.current) {
                 clearTimeout(timeoutRef.current);
             }
-            if (intervalRef.current) {
-                clearInterval(intervalRef.current);
-            }
         };
     }, []);
 
+    const selectedProject = projects.find(project => project.name === selected);
+
     return (
         <>
-            <h2 className="title">Projects</h2>
+            <h2 className="section-title">Projects</h2>
             <div className="Total-dashboard">
                 <div className="project-buttons">
-                    <ProjHero 
-                        title="Operation: Sprayinator" 
-                        onClick={() => handleManualSelect("Operation Sprayinator")} 
-                        selected={selected === "Operation Sprayinator"} 
-                    />
-                    <ProjHero 
-                        title="The Avoider 3000" 
-                        onClick={() => handleManualSelect("The Avoider 3000")} 
-                        selected={selected === "The Avoider 3000"} 
-                    />
-                    <ProjHero 
-                        title="NutriScan AI" 
-                        onClick={() => handleManualSelect("NutriScan AI")} 
-                        selected={selected === "NutriScan AI"} 
-                    />
+                    {projects.map((project) => (
+                        <ProjHero
+                            key={project.name}
+                            title={project.name}
+                            onClick={() => handleManualSelect(project.name)}
+                            selected={selected === project.name}
+                        />
+                    ))}
                 </div>
                 <div className="proj-info">
                     <h3 className="project-title">{selected}</h3>
                     <div className="selected-info" key={selected}>
-                        {selected === "Operation Sprayinator" && (
-                            <Sprayinator selected={selected === "Operation Sprayinator"} />
-                        )}
-                        {selected === "The Avoider 3000" && (
-                            <Avoider3000 selected={selected === "The Avoider 3000"} />
-                        )}
-                        {selected === "NutriScan AI" && (
-                            <NutriScanAI selected={selected === "NutriScan AI"} />
-                        )}
+                        <ProjectDetails project={selectedProject} />
                     </div>
                 </div>
             </div>

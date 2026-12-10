@@ -1,25 +1,21 @@
 import "./css/Resume.css";
 
-function Button({ title, onClick }) {
+function ResumeLink({ title, ...linkProps }) {
     return (
-        <div className="button" onClick={onClick}>
+        <a className="button" {...linkProps}>
             <div className="circle" />
             <p className="skills-title">{title}</p>
-        </div>
+        </a>
     )
 }
 
 function Resume() {
-    const openResume = () => {
-        window.open('/Resume.pdf', '_blank');
-    };
-
     return (
         <>
-            <h2>Resume</h2>
+            <h2 className="section-title">Resume</h2>
             <div className="resume-buttons-div">
-                <Button title="Preview" onClick={openResume} />
-                <Button title="Download" onClick={openResume} />
+                <ResumeLink title="Preview" href="/Resume.pdf" target="_blank" rel="noopener noreferrer" />
+                <ResumeLink title="Download" href="/Resume.pdf" download="Haris_Ali_Resume.pdf" />
             </div>
         </>
     )

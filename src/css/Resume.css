@@ -1,53 +1,37 @@
-.bounding-div {
-    display: "flex";
-    width: "100%";
-    height: "";
-}
-
 .resume-buttons-div {
     display: flex;
-    gap: 10%;
+    flex-wrap: wrap;
+    gap: 24px;
     align-items: center;
     justify-content: center;
 }
 
 .button {
     display: flex;
-    min-height: 30px;
-    height: auto;
-    min-width: fit-content;
-    width: 20%;
-    padding: 6px 14px;
-    border: 1px solid rgb(74, 254, 3);
-    border-radius: 10px;
     align-items: center;
-    gap: 8px;
-    transition: all 0.3s ease;
-    cursor: pointer;
+    gap: 12px;
+    width: 220px;
+    padding: 12px 20px;
+    border: 1px solid var(--green-faint);
+    border-radius: 8px;
+    color: var(--green);
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .button p {
-    font-size: x-large;
+    font-size: 1.1rem;
 }
 
-.button:hover {
-    background-color: rgba(74, 254, 3, 0.15);
-    border-color: rgb(0, 255, 13);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0, 255, 13, 0.3);
-}
-
-.circle {
-    height: 8px;
-    width: 8px;
-    border: 1px solid red;
-    background-color: rgba(255, 0, 0, 0.2);
-    border-radius: 50%;
-    margin-left: 0;
-    flex-shrink: 0;
-    transition: all 0.3s ease;
+.button:hover,
+.button:focus-visible {
+    outline: none;
+    background-color: rgba(0, 255, 13, 0.08);
+    border-color: var(--green);
+    box-shadow: 0 0 10px var(--green-glow);
 }
 
 .button:hover .circle {
-    background-color: rgb(255, 0, 0, 0.8);
+    background-color: rgba(255, 0, 0, 0.8);
+    box-shadow: 0 0 6px rgba(255, 0, 0, 0.6);
 }

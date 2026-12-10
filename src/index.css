@@ -1,3 +1,12 @@
+:root {
+  --green: rgb(0, 255, 13);
+  --green-dim: rgba(0, 255, 13, 0.7);
+  --green-faint: rgba(0, 255, 13, 0.3);
+  --green-glow: rgba(0, 255, 13, 0.2);
+  --panel-bg: rgba(0, 0, 0, 0.3);
+  --mono: 'Lucida Console', Consolas, Monaco, 'Courier New', monospace;
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -6,21 +15,27 @@ html, body {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: var(--mono);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: black;
+  color: var(--green);
 }
 
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
+::selection {
+  background: var(--green);
+  color: black;
+}
+
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-  
+  font-family: var(--mono);
 }

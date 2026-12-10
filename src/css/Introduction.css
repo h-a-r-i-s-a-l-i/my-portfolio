@@ -40,7 +40,7 @@
 }
 
 .me {
-    font-family: 'Lucida Console', monospace;
+    font-family: var(--mono);
     font-size: clamp(1rem, 2vw, 1.3rem);
     margin: 8px 0;
     line-height: 1.6;
