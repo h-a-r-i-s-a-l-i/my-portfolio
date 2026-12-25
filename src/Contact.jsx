@@ -6,7 +6,7 @@ function Contact() {
         <div>
             <h2 className="section-title">Contact</h2>
             <div className="social-icons">
-                <a aria-label="LinkedIn" title="LinkedIn" href="https://www.linkedin.com/in/haris-ali-4aa252295/" target="_blank" rel="noopener noreferrer">
+                <a aria-label="LinkedIn" title="LinkedIn" href="https://www.linkedin.com/in/the-haris-ali" target="_blank" rel="noopener noreferrer">
                     <FaLinkedin />
                 </a>
                 <a aria-label="GitHub" title="GitHub" href="https://github.com/h-a-r-i-s-a-l-i" target="_blank" rel="noopener noreferrer">

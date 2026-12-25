@@ -22,7 +22,7 @@ const skillGroups = [
     },
     {
         category: "Communication Protocols",
-        skills: ["UART", "I2C", "SPI", "ModBus"]
+        skills: ["UART", "I2C", "SPI", "ModBus", "CAN"]
     },
     {
         category: "Hardware & Electrical",
@@ -30,7 +30,7 @@ const skillGroups = [
     },
     {
         category: "Tools & Software",
-        skills: ["Git", "Linux", "Docker", "MATLAB", "Simulink", "SolidWorks", "Autodesk Inventor", "LabVIEW", "PyTorch", "OpenCV", "Streamlit"]
+        skills: ["Git", "Linux", "Docker", "MATLAB", "Simulink", "SolidWorks", "Autodesk Inventor", "LabVIEW", "PyTorch", "OpenCV", "Streamlit", "cMock", "pytest"]
     }
 ];
 

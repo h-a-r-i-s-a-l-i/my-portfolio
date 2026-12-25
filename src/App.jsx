@@ -6,7 +6,7 @@ import DashBoard from './dashboard.jsx';
 import Introduction from './Introduction.jsx';
 import MyPicture from './MyPicture.jsx';
 import Skills from './Skills.jsx';
-import Experiences from './Experiences.jsx';
+import Experiences, { designTeams } from './Experiences.jsx';
 import Resume from './Resume.jsx';
 import Contact from './Contact.jsx';
 import Navbar from './Navbar.jsx';
@@ -43,6 +43,9 @@ function App() {
       </div>
       <div className="filing" ref={experiencesRef}>
         <Experiences />
+      </div>
+      <div className="filing">
+        <Experiences heading="Design Teams" items={designTeams} />
       </div>
       <div className="filing" ref={dashboardRef}>
         <DashBoard />

@@ -26,22 +26,6 @@ const projects = [
         ]
     },
     {
-        name: "RC Debris Collecting Bot",
-        components: [
-            "ESP32",
-            "Raspberry Pi",
-            "Ultrasonic Sensors",
-            "Linear Actuators",
-            "Servos",
-            "Electromagnets",
-            "CAD-Designed Chassis"
-        ],
-        details: [
-            "Remote-controlled robot that locates and retrieves metallic debris.",
-            "The bot finds metallic debris using ultrasonic sensing and picks it up with linear actuators, servos, and electromagnets. Control is split between an ESP32, which handles real-time control and the wireless link, and a Raspberry Pi, which handles sensor processing and motor coordination. The firmware is written in C++, and the chassis and actuator mounts were designed in CAD."
-        ]
-    },
-    {
         name: "The Avoider 3000",
         image: avoider3000Img,
         components: [
@@ -55,8 +39,24 @@ const projects = [
             "9V Battery"
         ],
         details: [
-            "Self-defending robot designed to avoid projectiles and navigate dangerous obstacles. Winner of first place at the McMaster Engineering Competition.",
+            "Built an H-bridge motor driver from scratch using transistors in first year. Our team won 1st place, Senior Design (Robotics), at the McMaster Engineering Competition, as the youngest team there.",
             "The Avoider 3000 was designed to avoid any obstacles or projectiles thrown towards it. Its sleek design uses one ultrasonic sensor as its 'eyes', attached to a micro-servo as its 'neck', with an Arduino MEGA2560 as its 'brain'. It can go anywhere without colliding with anything!"
+        ]
+    },
+    {
+        name: "RC Debris Collecting Bot",
+        components: [
+            "ESP32",
+            "Raspberry Pi",
+            "Ultrasonic Sensors",
+            "Linear Actuators",
+            "Servos",
+            "Electromagnets",
+            "CAD-Designed Chassis"
+        ],
+        details: [
+            "Remote-controlled robot that locates and retrieves metallic debris.",
+            "The bot finds metallic debris using ultrasonic sensing and picks it up with linear actuators, servos, and electromagnets. Control is split between an ESP32, which handles real-time control and the wireless link, and a Raspberry Pi, which handles sensor processing and motor coordination. The firmware is written in C++, and the chassis and actuator mounts were designed in CAD."
         ]
     },
     {

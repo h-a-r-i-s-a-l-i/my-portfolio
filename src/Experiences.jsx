@@ -41,16 +41,15 @@ function Experience({ title, company, date, location, description, responsibilit
     );
 }
 
-const experiences = [
+export const experiences = [
     {
         id: "geotab",
-        title: "Embedded Engineering Intern",
+        title: "Embedded Engineering Intern, IMU and GNSS/Kinematics",
         company: "Geotab",
         date: "May 2026 - April 2027",
         location: "",
-        description: "IMU & GNSS/Kinematics Team. Developing firmware for in-vehicle telematics devices.",
+        description: "Firmware for in-vehicle telematics devices, focused on inertial sensing and GNSS/kinematics.",
         responsibilities: [
-            "Develop IMU and GNSS/kinematics firmware features shipped in production to millions of in-vehicle telematics devices.",
             "Built a Raspberry Pi-based data acquisition test box that increased sensor data collection 6x, feeding the team's software-in-the-loop (SIL) and hardware-in-the-loop (HIL) test pipelines.",
             "Led on-road field testing in Los Angeles that expanded validation of the dead-reckoning algorithm 10x under real driving conditions."
         ]
@@ -59,82 +58,57 @@ const experiences = [
         id: "warewolf",
         title: "Systems Engineering Intern",
         company: "WareWolf AI",
-        date: "November 2025 - March 2026",
+        date: "Nov 2025 - Mar 2026",
         location: "Remote",
-        description: "Developed real-time firmware for autonomous drone navigation.",
+        description: "STM32, PX4, and ROS 2 drone firmware, mainly physical testing and ROS simulation firmware.",
         responsibilities: [
-            "Developed real-time STM32 firmware for autonomous drone navigation, integrating with PX4 and ROS 2.",
-            "Implemented flight state machines, input validation, IMU processing, and motor control logic.",
-            "Debugged UART, I2C, and SPI links, motor drivers, and BMS current balancing at the hardware-software boundary.",
-            "Designed fault-injection tests for IMU failures, low-voltage conditions, and unexpected controller states."
-        ]
-    },
-    {
-        id: "materov",
-        title: "Firmware Director",
-        company: "McMaster Underwater Robotics (MATE ROV)",
-        date: "October 2025 - Present",
-        location: "Hamilton, Canada",
-        description: "Building a remotely operated underwater vehicle for the MATE ROV Competition.",
-        responsibilities: [
-            "Own all electrical subsystems of a remotely operated vehicle, including 48 V power distribution, circuit protection, and BMS design.",
-            "Design custom PCBs in Altium and develop STM32 firmware and C# control software."
+            "Worked on STM32 firmware for autonomous drones, integrating with PX4 and ROS 2.",
+            "Focused mainly on physical testing and ROS simulation firmware."
         ]
     },
     {
         id: "livsens",
         title: "Computer Vision Intern",
         company: "LIVSENS",
-        date: "March 2025 - May 2025",
+        date: "Mar 2025 - May 2025",
         location: "Hamilton, Canada",
-        description: "Built real-time people counting from vehicle-mounted cameras.",
+        description: "Real-time people counter built with YOLO and OpenCV.",
         responsibilities: [
             "Built a real-time people counter from three vehicle-mounted cameras using YOLO (ONNX and PyTorch) and OpenCV.",
             "Integrated ByteTrack and DeepSORT multi-object tracking to keep counts consistent across frames."
         ]
-    },
+    }
+];
+
+export const designTeams = [
     {
-        id: "mentor",
-        title: "Engineering Mentor",
-        company: "McMaster Engineering Society",
-        date: "March 2025 - May 2025",
+        id: "materov",
+        title: "Firmware Director",
+        company: "McMaster Underwater Robotics (MATE ROV)",
+        date: "Oct 2025 - Present",
         location: "Hamilton, Canada",
-        description: "Designed and implemented computer vision for real-time people counting. Worked on hardware-software integration and implemented control logic.",
+        description: "Leading firmware for the team's remotely operated underwater vehicle.",
         responsibilities: [
-            "Mentoring first-year engineering students to navigate their academic and social transition smoothly.",
-            "Guiding students to leverage available resources, including academic tools, campus services, and extracurricular opportunities whilst providing support with studies."
+            "Own all electrical subsystems of a remotely operated vehicle, including 48 V power distribution, circuit protection, and BMS design.",
+            "Design custom PCBs in Altium and develop STM32 firmware and C# control software."
         ]
     },
     {
         id: "robosub",
-        title: "Propulsion & Electrical Lead",
+        title: "Propulsion and Electrical Lead",
         company: "McMaster RoboSub",
-        date: "January 2024 - Present",
+        date: "Jan 2024 - Present",
         location: "Hamilton, Canada",
-        description: "Building an autonomous submarine that navigates a course and fires torpedoes. Responsible for the propulsion system.",
+        description: "Leading propulsion and electrical for the team's autonomous submarine.",
         responsibilities: [
             "Lead the submarine's propulsion system: thruster control logic, thruster safety, and sensor integration in ROS (Python).",
             "Delegate and track work across 70+ undergraduate members."
         ]
-    },
-    {
-        id: "realhuman",
-        title: "Software Engineering Intern",
-        company: "The RealHuman Project",
-        date: "2020 - 2021",
-        location: "New York based",
-        description: "Worked as a full-stack developer",
-        responsibilities: [
-            "Worked on full stack development of the AI Podcast Tool",
-            "Used Elixir and Pheonix LiveView",
-            "Implemented automated testing and created object models",
-            "API calls, authentication and emailing"
-        ]
     }
 ];
 
-function Experiences() {
-    const [selected, setSelected] = useState(experiences[0].id);
+function Experiences({ heading = "Experiences", items = experiences }) {
+    const [selected, setSelected] = useState(items[0].id);
     const [isAutoRotating, setIsAutoRotating] = useState(true);
     const timeoutRef = useRef(null);
     const intervalRef = useRef(null);
@@ -161,13 +135,13 @@ function Experiences() {
 
         intervalRef.current = setInterval(() => {
             setSelected((prevId) => {
-                const index = experiences.findIndex(exp => exp.id === prevId);
-                return experiences[(index + 1) % experiences.length].id;
+                const index = items.findIndex(exp => exp.id === prevId);
+                return items[(index + 1) % items.length].id;
             });
         }, 5000);
 
         return () => clearInterval(intervalRef.current);
-    }, [isAutoRotating]);
+    }, [isAutoRotating, items]);
 
     // Cleanup on unmount
     useEffect(() => {
@@ -180,11 +154,11 @@ function Experiences() {
 
     return (
         <>
-            <h2 className="section-title">Experiences</h2>
+            <h2 className="section-title">{heading}</h2>
             <div className="experiences-container">
                 <div className="exp-buttons-wrapper">
                     <div className="exp-buttons-container">
-                        {experiences.map((exp) => (
+                        {items.map((exp) => (
                             <ExpButton
                                 key={exp.id}
                                 title={exp.title}
@@ -200,7 +174,7 @@ function Experiences() {
                     {/* Every experience is stacked in the same grid cell, so the panel always
                         takes the height of the longest one and never resizes when switching */}
                     <div className="exp-panel">
-                        {experiences.map((exp) => (
+                        {items.map((exp) => (
                             <div
                                 key={exp.id}
                                 className={`exp-slide ${selected === exp.id ? "active" : ""}`}
